@@ -15,3 +15,15 @@ This is licensed under the MIT license.
 
 ## Brief tutorial
 
+
+### Usage
+Program options can be retrieved by using ```--help``` option.
+
+```
+$ ./pepper_localizer --map <path-to-your-map.yaml> 
+```
+
+```
+$ ./pepper_planner --map <path-to-your-map.yaml> 
+```
+
