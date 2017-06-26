@@ -27,23 +27,24 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
     CXXFLAGS="-D_GLIBCXX_USE_CXX11_ABI=0" cmake -D CMAKE_INSTALL_PREFIX=<path-to-your-naoqi-c++-sdk> ..
     make install
     ```
-Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
+
+    Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
 
 ### Compile the SPQReL Navigation
+
 From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
   ```
   qibuild configure -c <linux|pepper - toolchain name> --release
   qibuild make -c <linux|pepper - toolchain name>
   ```
 
-Note: if spqrel_navigaton package is outside the worktree add the qibuild option ```-w <path_to_worktree>```
+_Note_: if spqrel_navigaton package is outside the worktree, add the qibuild option ```-w <path_to_worktree>```
 
 ## Brief usage tutorial
 
-Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation package. Please prepare a map of the environment before executing these tests (e.g., with standard ROS tools, such as gmapping).
+_Note 1_: maps in ROS format (yaml file + bitmap) are used by this navigation package. Please prepare a map of the environment before executing these tests (e.g., with standard ROS tools, such as gmapping).
 
-
-Note 2: for more settings, please use  ```--help``` option of the programs.
+_Note 2_: for more settings, please use  ```--help``` option of the programs.
 
 
 ### Usage on Linux machine connected to the robot
@@ -52,12 +53,12 @@ Note 2: for more settings, please use  ```--help``` option of the programs.
     ```
     ./pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
-The visualizer shows: the map (grayscale including unknown areas), the laser points (green: points corresponding to elements in the map, blue: points not associated to the ones in the map), the particles (red). 
+    The visualizer shows: the map (grayscale including unknown areas), the laser points (green: points corresponding to elements in the map, blue: points not associated to the ones in the map), the particles (red). 
 Robot is supposed to start in (0,0,0) and you'll see particles around this pose at the beginning.
 
-To set a different initial pose, press key 's' to enable this set-up, then left-click on a point in the map to set initial x,y position, then right-click on a second point to set orientation as the angle between second and first point clicked.
+    To set a different initial pose, press key 's' to enable this set-up, then left-click on a point in the map to set initial x,y position, then right-click on a second point to set orientation as the angle between second and first point clicked.
 
-When robot moves, you'll see particles following the estimation of the filter.
+    When robot moves, you'll see particles following the estimation of the filter.
 
 
 * start the planner:
@@ -65,19 +66,19 @@ When robot moves, you'll see particles following the estimation of the filter.
     ./pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
 
-The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
-By pressing key 'd' you can see the distance map, by pressing 'c' you can see the cost map, by pressing 'm' you'll be back to the original map.
+    The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
+    By pressing key 'd' you can see the distance map, by pressing 'c' you can see the cost map, by pressing 'm' you'll be back to the original map.
 
-**WARNING**: by default when setting a goal, the robot will move!!!
+    **WARNING**: by default when setting a goal, the robot will move!!!
 
-To set-up a goal, left-click on the target position. You will see the planned path (if it exists) and the robot starts moving. Key 'p' enable/disable robot motion (by default it is enabled).
+    To set-up a goal, left-click on the target position. You will see the planned path (if it exists) and the robot starts moving. Key 'p' enable/disable robot motion (by default it is enabled).
 
-**WARNING**: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this low-level behaviour, you have to 1) allow this option explicitly by using the advanced configuration menu of your robot, 2) use the key 'o' AT YOUR OWN RISK!!!
+    **WARNING**: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this low-level behaviour, you have to 1) allow this option explicitly by using the advanced configuration menu of your robot, 2) use the key 'o' **AT YOUR OWN RISK!!!**
 
 
 ### Usage on the robot
 
-* upload files
+* Upload files
 
     Cross-compile the code for Pepper and upload binaries (```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```) and shared objects (```sdk/lib/lib*.so```) there.
     Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
@@ -85,35 +86,36 @@ To set-up a goal, left-click on the target position. You will see the planned pa
 
     Upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
 
-* start the localizer:
+* Start the localizer
     ```
     ./pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_z <Theta[rad]>
     ```
     No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
 
 
-* start the planner on the robot:
+* Start the planner on the robot
     ```
     ./pepper_planner --map <path-to-your-map.yaml> 
     ```
 
-* start the planner GUI on a Linux machine connected with the robot:
+* Start the planner GUI on a Linux machine connected with the robot
     ```
     ./pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
     You can now set the goal with the planner GUI as described in the previous section.
 
-* set a goal without GUI
+* Set a navigation goal without GUI
 
-    To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float number representing X,Y of target position.
+    To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float numbers representing X,Y of target position.
 
     Sample code:
-```
-FloatVector goal;
-goal.push_back(y);
-goal.push_back(x);
-qi::AnyValue value = qi::AnyValue::from(goal);
-memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
-```
+    ```
+    FloatVector goal;
+    goal.push_back(y);
+    goal.push_back(x);
+    qi::AnyValue value = qi::AnyValue::from(goal);
+    memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
+    ```
+
     Note: current version interprets X,Y of a target as pixel position in the map image. This will change in the future to use global meter coordinates.
 
