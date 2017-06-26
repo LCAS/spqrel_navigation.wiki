@@ -103,6 +103,8 @@ To set-up a goal, left-click on the target position. You will see the planned pa
     ```
     You can now set the goal with the planner GUI as described in the previous section.
 
+* set a goal without GUI
+
     To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float number representing X,Y of target position.
 
     Sample code:
