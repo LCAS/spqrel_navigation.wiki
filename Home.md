@@ -68,23 +68,22 @@ When robot moves, you'll see particles following the estimation of the filter.
 The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
 By pressing key 'd' you can see the distance map, by pressing 'c' you can see the cost map, by pressing 'm' you'll be back to the original map.
 
-WARNING: by default when setting a goal, the robot will move!!!
+**WARNING**: by default when setting a goal, the robot will move!!!
 
 To set-up a goal, left-click on the target position. You will see the planned path (if it exists) and the robot starts moving. Key 'p' enable/disable robot motion (by default it is enabled).
 
-WARNING: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this low-level behaviour, you have to 1) allow this option explicitly by using the advanced configuration menu of your robot, 2) use the key 'o' AT YOUR OWN RISK!!!
+**WARNING**: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this low-level behaviour, you have to 1) allow this option explicitly by using the advanced configuration menu of your robot, 2) use the key 'o' AT YOUR OWN RISK!!!
 
 
 ### Usage on the robot
 
 * upload files
 
-** Cross-compile the code for Pepper and upload binaries 
-(```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```)
-and shared objects (```sdk/lib/lib*.so```) there.
-Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
-For example, add ```LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_lib_folder>``` in .bashrc file on Pepper.
-** upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
+    Cross-compile the code for Pepper and upload binaries (```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```) and shared objects (```sdk/lib/lib*.so```) there.
+    Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
+    For example, add ```LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_lib_folder>``` in .bashrc file on Pepper.
+
+    Upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
 
 * start the localizer:
     ```
