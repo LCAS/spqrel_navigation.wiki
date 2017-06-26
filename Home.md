@@ -37,16 +37,51 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
    ```
 
 ### Compile the SPQReL Navigation
-From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html).)
+From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
   ```
   qibuild configure -c <linux|pepper - toolchain name>
   qibuild make -c <linux|pepper - toolchain name>
   ```
 
-## Brief tutorial
+## Brief usage tutorial
+
+Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation package.
+
+Note 2: for more settings, please use  ```--help``` option of the programs.
 
 
-### Usage
+### Usage on Linux machine connected to robot
+
+* start the localiser:
+    ```
+    ./pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
+    ```
+The visualizer shows: the map (grayscale including unknown areas), the laser points (green: points corresponding to elements in the map, blue: points not associated to the ones in the map), the particles (red). 
+Robot is supposed to start in (0,0,0) and you'll see particles around this pose at the beginning.
+
+To set a different initial pose, press key 's' to enable this set-up, then left-click on a point in the map to set initial x,y position, then right-click on a second point to set orientation as the angle between second and first point clicked.
+
+When robot moves, you'll see particles following the estimation of the filter.
+
+
+* start the planner:
+    ```
+    ./pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
+    ```
+
+The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
+By pressing key 'd' you can see the distance map, by pressing 'c' you can see the cost map, by pressing 'm' you'll be back to the original map.
+
+WARNING: by default when setting a goal, the robot will move!!!
+
+To set-up a goal, left-click on the target position. You will see the planned path (if it exists) and the robot starts moving. Key 'p' enable/disable robot motion (by default it is enabled).
+
+WARNING: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this module do .... AT YOUR OWN RISK!!!
+
+
+
+### Usage on the robot
+
 Program options can be retrieved by using ```--help``` option.
 
 * start the localiser:
