@@ -45,7 +45,8 @@ From the main folder (assuming qibuild environment set up accordingly, if it is 
 
 ## Brief usage tutorial
 
-Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation package.
+Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation package. Please prepare a map of the environment before executing these tests (e.g., with standard ROS tools, such as gmapping).
+
 
 Note 2: for more settings, please use  ```--help``` option of the programs.
 
