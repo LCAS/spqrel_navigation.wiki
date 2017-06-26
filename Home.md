@@ -46,9 +46,9 @@ Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation pack
 Note 2: for more settings, please use  ```--help``` option of the programs.
 
 
-### Usage on Linux machine connected to robot
+### Usage on Linux machine connected to the robot
 
-* start the localiser:
+* start the localizer:
     ```
     ./pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
@@ -77,12 +77,15 @@ WARNING: by default the ExternalCollisionProtectionEnabled is true, so the robot
 
 ### Usage on the robot
 
-Program options can be retrieved by using ```--help``` option.
 
-* start the localiser:
+
+* start the localizer:
     ```
-    ./pepper_localizer --map <path-to-your-map.yaml> 
+    ./pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_z <Theta[rad]>
     ```
+No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
+
+
 * start the planner:
     ```
     ./pepper_planner --map <path-to-your-map.yaml> 
