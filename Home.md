@@ -81,7 +81,7 @@ To set-up a goal, left-click on the target position. You will see the planned pa
 
     Cross-compile the code for Pepper and upload binaries (```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```) and shared objects (```sdk/lib/lib*.so```) there.
     Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
-    For example, add ```LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_lib_folder>``` in .bashrc file on Pepper.
+    For example, add ```LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_lib_folder>``` in ```.profile``` file on Pepper.
 
     Upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
 
