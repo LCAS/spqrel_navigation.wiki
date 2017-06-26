@@ -94,8 +94,8 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
 * Prepare the robot
 
-    1. Disable autonomous life behavior
-    2. Set a Stand posture with [ALPosture](http://doc.aldebaran.com/2-5/naoqi/motion/alrobotposture.html#alrobotposture) module
+    1. Disable autonomous life behavior with [ALAutonomousLife](http://doc.aldebaran.com/2-5/naoqi/interaction/autonomouslife.html?highlight=alautonomouslife) module
+    2. Set a Stand posture with [ALRobotPosture](http://doc.aldebaran.com/2-5/naoqi/motion/alrobotposture.html#alrobotposture) module
 
 * Start the planner on the robot
     ```
