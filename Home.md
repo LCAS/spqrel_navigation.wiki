@@ -91,9 +91,21 @@ No GUI is available at this moment for the localizer (see the planner GUI to che
     ./pepper_planner --map <path-to-your-map.yaml> 
     ```
 
-* start the planner on a Linux machine connected with the robot:
+* start the planner GUI on a Linux machine connected with the robot:
     ```
     ./pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
-You can now use the planner GUI as described in the previous section.
+You can now set the goal with the planner GUI as described in the previous section.
+
+To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float number representing X,Y of target position.
+
+Sample code:
+```
+FloatVector goal;
+goal.push_back(y);
+goal.push_back(x);
+qi::AnyValue value = qi::AnyValue::from(goal);
+memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
+```
+Note: current version interprets X,Y of a target as pixel position in the map image. This will change in the future to use global meter coordinates.
 
