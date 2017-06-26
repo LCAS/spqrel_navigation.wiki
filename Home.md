@@ -86,8 +86,14 @@ WARNING: by default the ExternalCollisionProtectionEnabled is true, so the robot
 No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
 
 
-* start the planner:
+* start the planner on the robot:
     ```
     ./pepper_planner --map <path-to-your-map.yaml> 
     ```
+
+* start the planner on a Linux machine connected with the robot:
+    ```
+    ./pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
+    ```
+You can now use the planner GUI as described in the previous section.
 
