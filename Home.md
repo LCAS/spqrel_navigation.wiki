@@ -11,7 +11,7 @@ This is licensed under the MIT license.
 
 ## Installation 
 
-### Prepare with specific OpenCV version
+### Prepare a specific OpenCV version
 
 **OpenCV** library within **NAOqi C++ SDK** is not ready to use visualization functions such as `cv::namedWindow` or `cv::imshow`.  
 Hence, you have to replace the **OpenCV** libraries in **NAOqi C++ SDK** by another version of the libraries in which these functions are implemented.  
@@ -30,7 +30,8 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
 
     Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
 
-### Compile the SPQReL Navigation
+
+### Compile the package
 
 From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
   ```
@@ -51,7 +52,7 @@ _Note 2_: for more settings, please use  ```--help``` option of the programs.
 
 * start the localizer:
     ```
-    ./pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
+    <path_to>/pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
     The visualizer shows: the map (grayscale including unknown areas), the laser points (green: points corresponding to elements in the map, blue: points not associated to the ones in the map), the particles (red). 
 Robot is supposed to start in (0,0,0) and you'll see particles around this pose at the beginning.
@@ -63,7 +64,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
 * start the planner:
     ```
-    ./pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
+    <path_to>/pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
 
     The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
@@ -86,25 +87,28 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
     Upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
 
-* Start the localizer
-    ```
-    ./pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_z <Theta[rad]>
-    ```
-    No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
-
 * Prepare the robot
 
     1. Disable autonomous life behavior with [ALAutonomousLife](http://doc.aldebaran.com/2-5/naoqi/interaction/autonomouslife.html?highlight=alautonomouslife) module
     2. Set a Stand posture with [ALRobotPosture](http://doc.aldebaran.com/2-5/naoqi/motion/alrobotposture.html#alrobotposture) module
 
+
+* Start the localizer on the robot
+    ```
+    <path_to>/pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_theta <Theta[rad]>
+    ```
+    No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
+
+
+
 * Start the planner on the robot
     ```
-    ./pepper_planner --map <path-to-your-map.yaml> 
+    <path_to>/pepper_planner --map <path-to-your-map.yaml> 
     ```
 
 * Start the planner GUI on a Linux machine connected with the robot
     ```
-    ./pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
+    <path_to>/pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
     You can now set the goal with the planner GUI as described in the previous section.
 
@@ -112,7 +116,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
     To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float numbers representing X,Y of target position.
 
-    Sample code:
+    Sample C++ code:
     ```
     FloatVector goal;
     goal.push_back(y);
