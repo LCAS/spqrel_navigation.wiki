@@ -43,6 +43,8 @@ From the main folder (assuming qibuild environment set up accordingly, if it is 
   qibuild make -c <linux|pepper - toolchain name>
   ```
 
+Note: if spqrel_navigaton package is outside the worktree add the qibuild option ```-w <path_to_worktree>```
+
 ## Brief usage tutorial
 
 Note 1: maps in ROS format (yaml file + bitmap) are used by this navigation package. Please prepare a map of the environment before executing these tests (e.g., with standard ROS tools, such as gmapping).
