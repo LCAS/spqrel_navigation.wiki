@@ -77,6 +77,13 @@ WARNING: by default the ExternalCollisionProtectionEnabled is true, so the robot
 
 ### Usage on the robot
 
+* upload files
+
+cross-compile the code for Pepper and upload binaries 
+(```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```)
+and shared objects (```sdk/lib/lib*.so```) there.
+Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
+For example, add ```LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<your_lib_folder>``` in .bashrc file on Pepper.
 
 
 * start the localizer:
