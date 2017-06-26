@@ -30,8 +30,20 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
 
     Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
 
+### Download the package
+
+Current _stable_ version is tagged v1.0, please use this one.
+
+```
+git checkout v1.0
+```
+
+_Note_: the ```master``` branch will always be under development and may not fully work.
+
 
 ### Compile the package
+
+
 
 From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
   ```
