@@ -3,7 +3,7 @@
 Open-source software for Pepper navigation, wrapped for the Naoqi framework efficiently running on Pepper robots.
 Includes localization, path planning and obstacle avoidance.
 
-PDF brief report: A lightweight navigation system for mobile robots
+PDF brief report: [A lightweight navigation system for mobile robots](https://github.com/LCAS/spqrel_navigation/raw/master/doc/lightweight-navigation-system.pdf)
 
 The source code repository is https://github.com/LCAS/spqrel_navigation/
 
@@ -15,7 +15,7 @@ This is licensed under the MIT license.
 
 **OpenCV** library within **NAOqi C++ SDK** is not ready to use visualization functions such as `cv::namedWindow` or `cv::imshow`.  
 Hence, you have to replace the **OpenCV** libraries in **NAOqi C++ SDK** by another version of the libraries in which these functions are implemented.  
-The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
+The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9, so the first step after installing **NAOqi SDK** is to install OpenCV over the one that NAOqi comes with.
 
 
 1. Download [**OpenCV 2.4.9**](https://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.9/) and extract it.
@@ -35,15 +35,14 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9.
 Current _stable_ version is tagged v1.0, please use this one.
 
 ```
+git clone https://github.com/LCAS/spqrel_navigation.git
 git checkout v1.0
 ```
 
-_Note_: the ```master``` branch will always be under development and may not fully work.
+_Note_: the ```master``` branch will always be under development and may not fully work at any specific time.
 
 
 ### Compile the package
-
-
 
 From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
   ```
