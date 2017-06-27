@@ -27,7 +27,8 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9, so the first step af
     CXXFLAGS="-D_GLIBCXX_USE_CXX11_ABI=0" cmake -D CMAKE_INSTALL_PREFIX=<path-to-your-naoqi-c++-sdk> ..
     make install
     ```
-
+    Note: If you have CUDA installed, you might encounter a problem when building OpenCV. Best to disable it using by adding `-DWITH_CUDA=OFF` to the `cmake` call above.
+    
     Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
 
 ### Download the package
