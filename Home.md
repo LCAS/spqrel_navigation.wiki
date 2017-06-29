@@ -42,6 +42,8 @@ Current _stable_ version is tagged v1.0, please use this one.
 
 ```
 git clone https://github.com/LCAS/spqrel_navigation.git
+cd spqrel_navigation/
+git fetch origin
 git checkout v1.0
 ```
 
