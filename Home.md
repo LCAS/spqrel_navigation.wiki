@@ -140,8 +140,8 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     Sample C++ code:
     ```
     FloatVector goal;
-    goal.push_back(y);
-    goal.push_back(x);
+    goal.push_back(X);
+    goal.push_back(Y);
     qi::AnyValue value = qi::AnyValue::from(goal);
     memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
     ```
