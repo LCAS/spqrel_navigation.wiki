@@ -146,5 +146,5 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
     ```
 
-    Note: current version interprets X,Y of a target as pixel position in the map image. This will change in the future to use global meter coordinates.
+    Note: X,Y refer to global coordinates according to the yaml file of the map.
 
