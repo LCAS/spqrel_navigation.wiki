@@ -38,13 +38,13 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9, so the first step af
 
 ### Download the package
 
-Current _stable_ version is tagged v1.0, please use this one.
+Current _stable_ version is tagged v1.1, please use this one.
 
 ```
 git clone https://github.com/LCAS/spqrel_navigation.git
 cd spqrel_navigation/
 git fetch origin
-git checkout v1.0
+git checkout v1.1
 ```
 
 _Note_: the ```master``` branch will always be under development and may not fully work at any specific time.
@@ -52,7 +52,9 @@ _Note_: the ```master``` branch will always be under development and may not ful
 
 ### Compile the package
 
-From the main folder (assuming qibuild environment set up accordingly, if it is not, refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration.)
+Set up a qibuild environment (refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration).
+
+From the naoqi folder
   ```
   qibuild configure -c <linux|pepper - toolchain name> --release
   qibuild make -c <linux|pepper - toolchain name>
