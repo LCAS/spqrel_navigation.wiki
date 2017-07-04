@@ -21,19 +21,6 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9, so the first step af
     
     Note: you may need to use ```sudo make install``` if you installed naoqi-c++-sdk in a root folder.
 
-### Download the package
-
-Current _stable_ version is tagged v1.1, please use this one.
-
-```
-git clone https://github.com/LCAS/spqrel_navigation.git
-cd spqrel_navigation/
-git fetch origin
-git checkout v1.1
-```
-
-_Note_: the ```master``` branch will always be under development and may not fully work at any specific time.
-
 
 ### Compile the package
 
