@@ -26,7 +26,8 @@ The **OpenCV** version of **NAOqi C++ SDK 2.5.5** is 2.4.9, so the first step af
 
 Set up a qibuild environment (refer to the [qibuild docs](http://doc.aldebaran.com/qibuild/beginner/getting_started.html) for installation and follow the tutorials linked in this page for worktree configuration).
 
-From the naoqi folder
+From the `spqrel_navigation` folder
+
   ```
   qibuild configure -c <linux|pepper - toolchain name> --release
   qibuild make -c <linux|pepper - toolchain name>
