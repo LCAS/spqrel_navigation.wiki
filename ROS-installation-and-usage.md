@@ -1,5 +1,7 @@
 # ROS installation and usage
 
+Tested on Ubuntu 16.06 and ROS Kinetic. It may work with other version.
+
 ## Build
 
 The easiest way to build the package is to put or link the spqrel_navigation package
