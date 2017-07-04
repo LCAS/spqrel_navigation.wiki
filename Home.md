@@ -17,13 +17,13 @@ In this case, we require the team to inform us and the RoboCup@Home Technical Co
 
 ## Download 
 
-Current _stable_ version is tagged v1.1, please use this one.
+Current _stable_ version is tagged v1.2, please use this one.
 
 ```
 git clone https://github.com/LCAS/spqrel_navigation.git
 cd spqrel_navigation/
 git fetch origin
-git checkout v1.1
+git checkout v1.2
 ```
 
 _Note_: the ```master``` branch will always be under development and may not fully work at any specific time.
