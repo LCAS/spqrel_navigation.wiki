@@ -13,7 +13,7 @@ This is licensed under the MIT license.
 In this case, we require the team to inform us and the RoboCup@Home Technical Committee by sending an e-mail to both mtlazaro@dis.uniroma1.it and tc@robocupathome.org.
 
 
-Naoqi Installation and Usage
+[Naoqi Installation and Usage](NAOQI-Installation-and-Usage)
 
 [ROS Installation and Usage](ROS-installation-and-usage)
 
