@@ -18,7 +18,7 @@ $ cd <your_catkin_ws>
 $ catkin_make
 ```
 
-## Using with ROS (binary package)
+## Installation for ROS from binary package
 
 The ROS kinetic version is released as a Ubuntu Package for Ubuntu Xenial 16.04LTS amd64 and can be installed with `sudo apt-get install ros-kinetic-spqrel-navigation` after the L-CAS repository has been enabled with these three steps:
 
