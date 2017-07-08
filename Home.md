@@ -1,11 +1,12 @@
 # SPQReL Navigation
 
-Open-source software for Pepper navigation, wrapped for the Naoqi framework efficiently running on Pepper robots.
+Open-source software for Pepper navigation, wrapped for the Naoqi and ROS frameworks efficiently running on Pepper robots and on ROS-based robots.
 Includes localization, path planning and obstacle avoidance.
 
 PDF brief report: [A lightweight navigation system for mobile robots](https://github.com/LCAS/spqrel_navigation/raw/master/doc/lightweight-navigation-system.pdf)
 
 The source code repository is https://github.com/LCAS/spqrel_navigation/
+
 
 ## License
 
