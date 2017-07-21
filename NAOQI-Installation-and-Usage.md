@@ -35,6 +35,11 @@ From the `spqrel_navigation` folder
 
 _Note_: if spqrel_navigaton package is outside the worktree, add the qibuild option ```-w <path_to_worktree>```
 
+Final step of the set-up is to set an environment variable ```PEPPER_IP``` both on your Pepper ```.profile``` if you are running the software in the robot or in your ```.bashrc``` to run the software remotely. E.g.
+  ```
+  export PEPPER_IP=127.0.0.1
+  ```  
+
 ## Brief usage tutorial
 
 _Note 1_: maps in ROS format (yaml file + bitmap) are used by this navigation package. Please prepare a map of the environment before executing these tests (e.g., with standard ROS tools, such as gmapping).
