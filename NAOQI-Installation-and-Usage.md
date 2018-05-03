@@ -96,16 +96,19 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     ```
     <path_to>/pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_theta <Theta[rad]>
     ```
-    No GUI is available at this moment for the localizer (see the planner GUI to check the position of the robot).
-
-
 
 * Start the planner on the robot
     ```
     <path_to>/pepper_planner --map <path-to-your-map.yaml> 
     ```
 
-* Start the planner GUI on a Linux machine connected with the robot
+* External GUIs
+    Two GUIs are provided to control NAOqi navigation system:
+    * ***NEW*** Full navigation GUI
+    ```
+    <path_to>/pepper_navigation_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
+    ```        
+    * Planner GUI on a Linux machine connected with the robot
     ```
     <path_to>/pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
