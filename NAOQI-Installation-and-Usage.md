@@ -56,7 +56,7 @@ _Note 2_: for more settings, please use  ```--help``` option of the programs.
     The visualizer shows: the map (grayscale including unknown areas), the laser points (green: points corresponding to elements in the map, blue: points not associated to the ones in the map), the particles (red). 
 Robot is supposed to start in (0,0,0) and you'll see particles around this pose at the beginning.
 
-    To set a different initial pose, press key 's' to enable this set-up, then left-click on a point in the map to set initial x,y position, then right-click on a second point to set orientation as the angle between second and first point clicked.
+    To set a different initial pose, press key `'s'` to enable this set-up, then left-click on a point in the map to set initial x,y position, then right-click on a second point to set orientation as the angle between second and first point clicked.
 
     When robot moves, you'll see particles following the estimation of the filter.
 
