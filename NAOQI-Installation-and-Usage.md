@@ -47,7 +47,7 @@ _Note 1_: maps in ROS format (yaml file + bitmap) are used by this navigation pa
 _Note 2_: for more settings, please use  ```--help``` option of the programs.
 
 
-### Usage on Linux machine connected to the robot
+### 1. Usage on Linux machine connected to the robot
 
 1. Start the localizer:
     ```
@@ -76,7 +76,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     **WARNING**: by default the ExternalCollisionProtectionEnabled is true, so the robot may not move because of this further basic collision avoidance module. To disable this low-level behaviour, you have to 1) allow this option explicitly by using the advanced configuration menu of your robot, 2) use the key `'o'` **AT YOUR OWN RISK!!!**
 
 
-### Usage on the robot
+### 2. Usage on the robot
 
 1. Upload files
 
@@ -109,7 +109,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     ```
     <path_to>/pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
-    You can now set the goal with the planner GUI as described in section 2.
+    You can now set the goal with the planner GUI as described in section 1.2.
     * ***NEW*** Full navigation GUI:
     ```
     <path_to>/pepper_navigation_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
@@ -124,15 +124,17 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
 6. Set a navigation goal without GUI
 
-    To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float numbers representing X,Y of target position.
+    To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float numbers representing X,Y,Theta of target position.
 
     Sample C++ code:
     ```
     FloatVector goal;
     goal.push_back(X);
     goal.push_back(Y);
+    goal.push_back(Theta);
     qi::AnyValue value = qi::AnyValue::from(goal);
     memory_service.call<void>("raiseEvent", "NAOqiPlanner/Goal", value);
     ```
+    Note: X,Y,Theta refer to global coordinates and orientation according to the .yaml file of the map.
 
-    Note: X,Y refer to global coordinates according to the yaml file of the map.
+    Alternatively, if your task does not require that the robot arrives with a specific orientation you can raise the event ```NAOqiPlanner/GoalXY``` with X,Y coordinates only
