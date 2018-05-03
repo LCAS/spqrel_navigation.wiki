@@ -49,7 +49,7 @@ _Note 2_: for more settings, please use  ```--help``` option of the programs.
 
 ### Usage on Linux machine connected to the robot
 
-* start the localizer:
+1. Start the localizer:
     ```
     <path_to>/pepper_localizer --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
@@ -61,7 +61,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     When robot moves, you'll see particles following the estimation of the filter.
 
 
-* start the planner:
+2. Start the planner:
     ```
     <path_to>/pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
@@ -78,7 +78,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
 ### Usage on the robot
 
-* Upload files
+1. Upload files
 
     Cross-compile the code for Pepper and upload binaries (```sdk/bin/pepper_localizer``` and  ```sdk/bin/pepper_planner```) and shared objects (```sdk/lib/lib*.so```) there.
     Note that shared objects should be placed in a directory included in ```LD_LIBRARY_PATH```.
@@ -86,35 +86,43 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
 
     Upload the map (```<mapname>.yaml``` and  ```<mapname>.png```) you want to use.
 
-* Prepare the robot
+2. Prepare the robot
 
     1. Disable autonomous life behavior with [ALAutonomousLife](http://doc.aldebaran.com/2-5/naoqi/interaction/autonomouslife.html?highlight=alautonomouslife) module
     2. Set a Stand posture with [ALRobotPosture](http://doc.aldebaran.com/2-5/naoqi/motion/alrobotposture.html#alrobotposture) module
 
 
-* Start the localizer on the robot
+3. Start the localizer on the robot
     ```
     <path_to>/pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_theta <Theta[rad]>
     ```
 
-* Start the planner on the robot
+4. Start the planner on the robot
     ```
     <path_to>/pepper_planner --map <path-to-your-map.yaml> 
     ```
 
-* External GUIs
-    Two GUIs are provided to control NAOqi navigation system:
-    * ***NEW*** Full navigation GUI
-    ```
-    <path_to>/pepper_navigation_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
-    ```        
-    * Planner GUI on a Linux machine connected with the robot
+5. External GUIs
+
+    Two GUIs are provided to control NAOqi navigation system from a external Linux machine connected with the robot:
+    * Planner GUI
     ```
     <path_to>/pepper_planner_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
     ```
-    You can now set the goal with the planner GUI as described in the previous section.
+    You can now set the goal with the planner GUI as described in section 2.
+    * ***NEW*** Full navigation GUI:
+    ```
+    <path_to>/pepper_navigation_gui --map <path-to-your-map.yaml> --pip <YOUR_ROBOT_IP>
+    ```
+    This GUI integrates localizer and planner GUI to control the navigation system.
+    Summary of keys:
+    * `s`: Enable/Disable set pose
+    * `CTRL + left click`: Set goal
+    * `p`: Enable/Disable robot movement (Pause)
+    * `o`: Enable/Disable external collision avoidance protection
+    * `r`: Reset. Cancels goal. 
 
-* Set a navigation goal without GUI
+6. Set a navigation goal without GUI
 
     To set a goal without the planner GUI, you have to raise the event ```NAOqiPlanner/Goal``` with a vector of 2 float numbers representing X,Y of target position.
 
