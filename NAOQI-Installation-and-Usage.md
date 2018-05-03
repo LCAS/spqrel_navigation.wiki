@@ -66,7 +66,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     <path_to>/pepper_planner --map <path-to-your-map.yaml> --use_gui 1 --pip <YOUR_ROBOT_IP>
     ```
 
-    The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small circle). 
+    The visualizer shows: the map (grayscale including unknown areas), the current pose of the robot (small squarem). 
     By pressing key 'd' you can see the distance map, by pressing 'c' you can see the cost map, by pressing 'm' you'll be back to the original map.
 
     **WARNING**: by default when setting a goal, the robot will move!!!
