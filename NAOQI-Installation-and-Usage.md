@@ -116,10 +116,10 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     ```
     This GUI integrates localizer and planner GUI to control the navigation system.
     Summary of keys:
-    * `s`: Enable/Disable set pose
-    * `CTRL + left click`: Set goal
-    * `p`: Enable/Disable robot movement (Pause)
-    * `o`: Enable/Disable external collision avoidance protection
+    * `s`: Enable/Disable set pose. When enabled, set pose as in Section 1.1.
+    * `CTRL + left click`: Set goal.
+    * `p`: Enable/Disable robot movement (Pause).
+    * `o`: Enable/Disable external collision avoidance protection.
     * `r`: Reset. Cancels goal. 
 
 6. Set a navigation goal without GUI
