@@ -96,7 +96,7 @@ Robot is supposed to start in (0,0,0) and you'll see particles around this pose 
     ```
     <path_to>/pepper_localizer --map <path-to-your-map.yaml>  --initial_pose_x <X[m]> --initial_pose_y <Y[m]> --initial_pose_theta <Theta[rad]>
     ```
-
+    Initial pose can be established also through the external GUI as explained in next Section 5.
 4. Start the planner on the robot
     ```
     <path_to>/pepper_planner --map <path-to-your-map.yaml> 
